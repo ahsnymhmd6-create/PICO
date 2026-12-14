@@ -1,1 +1,1 @@
-{"name":"PICO APP","short_name":"PICO","start_url":"./","display":"standalone","background_color":"#0b1220","theme_color":"#101827","lang":"fa","dir":"rtl"}
+{"name":"PICO APP","short_name":"PICO","description":"پنل کنترل و پایش ربات پیکو","start_url":"./","scope":"./","display":"standalone","orientation":"portrait-primary","background_color":"#09111e","theme_color":"#09111e","lang":"fa","dir":"rtl","categories":["utilities","productivity"]}
