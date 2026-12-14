@@ -27,7 +27,7 @@
 <article class="metric"><span>وضعیت باتری</span><b id="batteryMetric">—</b><small>داده دریافتی از ربات</small></article>
 </section>
 <nav class="nav" aria-label="بخش‌های برنامه">
-<button class="nav-btn active" data-tab="dashboard">خانه</button><button class="nav-btn" data-tab="drive">کنترل حرکت</button><button class="nav-btn" data-tab="camera">دوربین</button><button class="nav-btn" data-tab="sensors">حسگرها</button><button class="nav-btn" data-tab="assistant">هوش مصنوعی</button><button class="nav-btn" data-tab="memory">حافظه</button><button class="nav-btn" data-tab="tools">ابزارها</button><button class="nav-btn" data-tab="settings">تنظیمات</button>
+<button class="nav-btn active" data-tab="dashboard">خانه</button><button class="nav-btn" data-tab="drive">کنترل حرکت</button><button class="nav-btn" data-tab="camera">دوربین</button><button class="nav-btn" data-tab="sensors">حسگرها</button><button class="nav-btn" data-tab="assistant">هوش مصنوعی</button><button class="nav-btn" data-tab="memory">حافظه</button><button class="nav-btn" data-tab="tools">ابزارها</button><button class="nav-btn" data-tab="settings">تنظیمات</button><button class="nav-btn" data-tab="management">مدیریت قابلیت‌ها</button><button class="nav-btn" data-tab="model3d">مدل سه‌بعدی</button>
 </nav>
 <section id="dashboard" class="page active">
 <div class="section-head"><div><p class="eyebrow">SYSTEM OVERVIEW</p><h2>نمای کلی سامانه</h2></div><span class="live-tag">● پایش زنده</span></div>
@@ -74,6 +74,34 @@
 <h3>رفتار برنامه</h3><label class="check"><input type="checkbox" id="soundToggle"> صدای بازخورد رابط</label><label class="check"><input type="checkbox" id="confirmToggle" checked> تأیید پیش از فرمان‌های تجهیزات</label><button id="installBtn" class="secondary wide" hidden>نصب برنامه وب روی گوشی</button><p class="muted">تنظیمات اتصال روی همین دستگاه ذخیره می‌شوند.</p></article>
 </section>
 </main>
+
+<section id="management" class="page">
+<div class="section-head"><div><p class="eyebrow">PICO CONTROL CENTER</p><h2>مدیریت و نظارت پیشرفته</h2></div><span class="tag">ADMIN PANEL</span></div>
+<div class="cards two">
+<article class="panel"><div class="panel-head"><h3>اولویت اتصال Wi‑Fi</h3><span id="wifiBadge" class="tag">نیازمند اتصال</span></div><p class="muted">ابتدا از تنظیمات Wi‑Fi گوشی به شبکه ESP32 متصل شو؛ سپس نشانی WebSocket را وارد کن. صفحه وب به‌تنهایی نمی‌تواند شبکه‌های گوشی را اسکن یا عوض کند.</p>
+<label for="wifiName">نام شبکه ربات (SSID)</label><input id="wifiName" placeholder="PICO-ROBOT">
+<div class="button-row"><button id="wifiHelpBtn" class="secondary">راهنمای اتصال Wi‑Fi</button><button id="wifiNativeBtn" class="secondary">تنظیمات Wi‑Fi گوشی</button></div>
+<label for="wifiWs">نشانی اتصال ربات</label><input id="wifiWs" placeholder="ws://192.168.4.1:81" inputmode="url"><button id="wifiConnectBtn" class="primary wide">اتصال به PICO از طریق Wi‑Fi</button><p id="wifiHelp" class="muted">در نسخه APK می‌توان دکمه تنظیمات Wi‑Fi را به کد بومی اندروید متصل کرد.</p></article>
+<article class="panel"><div class="panel-head"><h3>سلامت سخت‌افزار</h3><span class="tag">HARDWARE</span></div>
+<div class="hardware-list">
+<div class="state-row"><span>برد ESP32</span><b id="hwEsp">نامشخص</b></div><div class="state-row"><span>باتری</span><b id="hwBattery">نامشخص</b></div><div class="state-row"><span>موتورها</span><b id="hwMotors">نامشخص</b></div><div class="state-row"><span>حسگر فاصله</span><b id="hwDistance">نامشخص</b></div><div class="state-row"><span>دوربین</span><b id="hwCamera">نامشخص</b></div><div class="state-row"><span>نمایشگر OLED</span><b id="hwOled">نامشخص</b></div><div class="state-row"><span>ماژول RFID</span><b id="hwRfid">نامشخص</b></div><div class="state-row"><span>قدرت Wi‑Fi</span><b id="hwRssi">نامشخص</b></div>
+</div><p class="muted">وضعیت دقیق قطعات نیازمند گزارش واقعی Firmware است.</p></article></div>
+<article class="panel"><div class="panel-head"><h3>مجوزها و قابلیت‌های فعال</h3><span class="tag">PERMISSIONS</span></div><p class="muted">این کلیدها دسترسی برنامه را کنترل می‌کنند؛ Firmware نیز باید مجوزها را بررسی کند.</p>
+<div class="permission-grid">
+<label class="permission"><span><b>کنترل حرکت</b><small>فرمان موتور و توقف</small></span><input type="checkbox" data-permission="motion" checked></label>
+<label class="permission"><span><b>دوربین</b><small>نمایش جریان تصویر</small></span><input type="checkbox" data-permission="camera" checked></label>
+<label class="permission"><span><b>حسگرها</b><small>تله‌متری</small></span><input type="checkbox" data-permission="telemetry" checked></label>
+<label class="permission"><span><b>دستیار هوشمند</b><small>ارتباط API</small></span><input type="checkbox" data-permission="assistant" checked></label>
+<label class="permission"><span><b>تجهیزات جانبی</b><small>بوق و چراغ‌ها</small></span><input type="checkbox" data-permission="accessories" checked></label>
+<label class="permission"><span><b>حافظه و گزارش</b><small>ثبت رویدادها</small></span><input type="checkbox" data-permission="memory" checked></label>
+<label class="permission"><span><b>فرمان صوتی</b><small>تشخیص گفتار</small></span><input type="checkbox" data-permission="voice" checked></label>
+<label class="permission"><span><b>به‌روزرسانی</b><small>بررسی نسخه جدید</small></span><input type="checkbox" data-permission="updates" checked></label>
+</div><div class="button-row"><button id="savePermissions" class="primary">ذخیره مجوزها</button><button id="sendPermissions" class="secondary">ارسال مجوزها به ربات</button></div><p id="permissionStatus" class="muted">مجوزها در این دستگاه ذخیره می‌شوند.</p></article>
+<div class="cards two">
+<article class="panel"><div class="panel-head"><h3>اتصال API</h3><span id="apiBadge" class="tag">تنظیم نشده</span></div><label for="apiBase">نشانی پایه API</label><input id="apiBase" placeholder="https://api.example.com" inputmode="url"><label for="apiToken">توکن (فقط نشست جاری)</label><input id="apiToken" type="password" autocomplete="off" placeholder="توکن در حافظه موقت"><div class="button-row"><button id="saveApi" class="primary">ذخیره نشانی</button><button id="testApi" class="secondary">آزمایش API</button></div><p id="apiStatus" class="muted">توکن در حافظه دائمی ذخیره نمی‌شود.</p></article>
+<article class="panel"><div class="panel-head"><h3>نسخه و به‌روزرسانی</h3><span class="tag">APP UPDATE</span></div><div class="state-row"><span>نسخه نصب‌شده</span><b id="appVersion">3.1.0</b></div><div class="state-row"><span>وضعیت</span><b id="updateState">آماده بررسی</b></div><button id="checkUpdate" class="primary wide">بررسی نسخه جدید</button><p id="updateInfo" class="muted">بررسی نسخه از مخزن رسمی PICO انجام می‌شود.</p></article>
+</div></section>
+<section id="model3d" class="page"><div class="section-head"><div><p class="eyebrow">PICO DIGITAL TWIN</p><h2>مدل سه‌بعدی ربات</h2></div><span class="tag">3D VIEWER</span></div><article class="panel"><div class="model-toolbar"><div><b>نمایشگر سه‌بعدی PICO</b><p class="muted">فایل GLB را از گوشی انتخاب کن.</p></div><label class="upload-btn" for="modelFile">افزودن مدل سه‌بعدی</label><input id="modelFile" type="file" accept=".glb,model/gltf-binary" hidden></div><div class="model-stage"><model-viewer id="picoModel" camera-controls touch-action="pan-y" auto-rotate rotation-per-second="18deg" shadow-intensity="1" exposure="1" environment-image="neutral" aria-label="مدل سه‌بعدی ربات PICO"><div slot="poster" class="model-placeholder"><span>◇</span><b>مدل سه‌بعدی هنوز بارگذاری نشده</b><small>فایل GLB ربات را انتخاب کن.</small></div></model-viewer></div><div class="button-row"><button id="modelReset" class="secondary">بازنشانی زاویه</button><button id="modelRemove" class="danger">حذف مدل از نمایش</button></div><p id="modelInfo" class="muted">مدل انتخاب‌شده فقط در حافظه همین نشست بارگذاری می‌شود.</p></article></section>
 <footer><b>PICO ONE</b><span>نسخه ۳.۰ · رابط فرماندهی ربات هوشمند</span><span id="buildState">LOCAL CONTROL · HYBRID AI</span></footer>
-<script src="app.js"></script>
+<script type="module" src="https://ajax.googleapis.com/ajax/libs/model-viewer/4.0.0/model-viewer.min.js"></script><script src="app.js"></script>
 </body></html>
