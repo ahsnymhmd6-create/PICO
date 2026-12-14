@@ -1,0 +1,17 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#101827"><title>PICO APP</title><link rel="manifest" href="manifest.webmanifest"><link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header><div class="brand"><span class="orb">P</span><div><b>PICO APP</b><small>مرکز فرماندهی ربات</small></div></div><span id="status" class="status">آفلاین</span></header>
+<main>
+<section class="hero"><p class="eyebrow">SMART ROBOT • CONTROL CENTER</p><h1>سلام! من پیکو هستم.</h1><p>پنل همراه برای اتصال و کنترل ربات</p></section>
+<nav><button class="tab active" data-tab="control">کنترل</button><button class="tab" data-tab="camera">دوربین</button><button class="tab" data-tab="assistant">هوش مصنوعی</button><button class="tab" data-tab="connect">اتصال</button></nav>
+<section id="control" class="page active"><div class="panel"><h2>کنترل حرکت</h2><p class="muted">ابتدا ربات را از بخش اتصال متصل کن.</p><div class="pad"><button data-move="forward">▲</button><div><button data-move="left">◀</button><button class="stop" data-move="stop">■</button><button data-move="right">▶</button></div><button data-move="backward">▼</button></div><div class="muted center" id="command">فرمان: توقف</div></div></section>
+<section id="camera" class="page"><div class="panel"><h2>تصویر زنده</h2><img id="stream" alt="پخش زنده دوربین پیکو" hidden><div id="cameraEmpty" class="empty">آدرس استریم دوربین را در تنظیمات وارد کن.</div></div></section>
+<section id="assistant" class="page"><div class="panel"><h2>دستیار پیکو</h2><p class="muted">اتصال هوش مصنوعی هنوز راه‌اندازی نشده است. برای امنیت، کلید API را داخل اپ قرار نده.</p><textarea id="prompt" placeholder="پیامت را بنویس..."></textarea><button class="primary" id="ask">ارسال (پس از راه‌اندازی سرور)</button><p id="aiResult" class="muted"></p></div></section>
+<section id="connect" class="page"><div class="panel"><h2>تنظیمات اتصال</h2><label>آدرس WebSocket ربات</label><input id="wsUrl" placeholder="ws://192.168.4.1:81"><label>آدرس تصویر دوربین</label><input id="camUrl" placeholder="http://192.168.4.1/stream"><button class="primary" id="connectBtn">اتصال به ربات</button><p class="muted" id="connectionInfo">هنوز متصل نشده‌ای.</p></div></section>
+</main><footer>PICO APP · نسخه آزمایشی ۱.۰</footer><script src="app.js"></script>
+</body></html>
