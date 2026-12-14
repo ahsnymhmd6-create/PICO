@@ -1,0 +1,8 @@
+{
+  "name": "pico-app",
+  "version": "1.0.0",
+  "private": true,
+  "description": "PICO robot companion control app",
+  "scripts": { "build": "mkdir -p dist && cp -r www/* dist/" },
+  "devDependencies": {}
+}
