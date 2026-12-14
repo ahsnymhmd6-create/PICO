@@ -1,36 +1,79 @@
 <!doctype html>
 <html lang="fa" dir="rtl">
 <head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#0b1220"><meta name="description" content="پنل هوشمند کنترل و پایش ربات PICO">
-<link rel="manifest" href="manifest.webmanifest"><link rel="stylesheet" href="style.css">
-<title>PICO APP | مرکز فرماندهی</title>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#080e19">
+<meta name="description" content="PICO ONE — مرکز فرماندهی ربات هوشمند">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="stylesheet" href="style.css">
+<title>PICO ONE | مرکز فرماندهی</title>
 </head>
 <body>
-<header class="topbar"><a class="brand" href="#" aria-label="صفحه اصلی"><span class="logo">P</span><span><b>PICO</b><small>مرکز فرماندهی ربات</small></span></a><div class="top-actions"><span id="status" class="pill offline"><i></i> آفلاین</span><button id="themeBtn" class="icon-btn" aria-label="تغییر ظاهر">◐</button></div></header>
+<div class="ambient ambient-a"></div><div class="ambient ambient-b"></div>
+<header class="topbar">
+<a class="brand" href="#" aria-label="خانه"><span class="logo">P</span><span><b>PICO<span class="brand-dot">.</span></b><small>INTELLIGENT ROBOTIC SYSTEM</small></span></a>
+<div class="top-actions"><span id="status" class="pill offline"><i></i><span>آفلاین</span></span><button id="themeBtn" class="icon-btn" aria-label="تغییر پوسته">◐</button></div>
+</header>
 <main>
-<section class="welcome"><div><p class="kicker">PERSONAL INTELLIGENT COMPANION</p><h1>سلام، من <em>پیکو</em> هستم.</h1><p>همه‌چیز برای کنترل، پایش و تعامل با رباتت در یک‌جا.</p></div><div class="robot-mark" aria-hidden="true">✦</div></section>
-<div class="quick-grid">
-<article class="metric"><span>وضعیت اتصال</span><b id="connectionMetric">قطع</b><small id="networkLabel">در انتظار اتصال</small></article>
-<article class="metric"><span>فرمان اخیر</span><b id="lastCommand">توقف</b><small>کنترل حرکت</small></article>
-<article class="metric"><span>زمان فعالیت</span><b id="uptime">۰۰:۰۰</b><small>از زمان باز شدن پنل</small></article>
-</div>
+<section class="hero">
+<div class="hero-copy"><p class="eyebrow">PERSONAL INTELLIGENT COMPANION · ONE</p><h1>فرماندهی هوشمند،<br><em>در دستان تو.</em></h1><p class="hero-desc">یک مرکز یکپارچه برای کنترل، پایش و تعامل با PICO.</p><div class="hero-actions"><button class="primary" data-goto="drive">شروع کنترل <span>←</span></button><button class="ghost" data-goto="assistant">گفت‌وگو با پیکو</button></div></div>
+<div class="hero-core" aria-hidden="true"><div class="core-ring ring-one"></div><div class="core-ring ring-two"></div><div class="core-ring ring-three"></div><div class="core-center">P</div><span class="orbit-label">SYSTEM ONLINE?</span></div>
+</section>
+<section class="status-grid">
+<article class="metric"><span>اتصال ربات</span><b id="connectionMetric">قطع</b><small id="networkLabel">در انتظار اتصال</small></article>
+<article class="metric"><span>آخرین فرمان</span><b id="lastCommand">توقف</b><small>کنترل حرکت</small></article>
+<article class="metric"><span>زمان نشست</span><b id="uptime">۰۰:۰۰</b><small>مدت بازبودن برنامه</small></article>
+<article class="metric"><span>وضعیت باتری</span><b id="batteryMetric">—</b><small>داده دریافتی از ربات</small></article>
+</section>
 <nav class="nav" aria-label="بخش‌های برنامه">
-<button class="nav-btn active" data-tab="dashboard">خانه</button><button class="nav-btn" data-tab="drive">رانندگی</button><button class="nav-btn" data-tab="camera">دوربین</button><button class="nav-btn" data-tab="sensors">حسگرها</button><button class="nav-btn" data-tab="assistant">دستیار</button><button class="nav-btn" data-tab="tools">ابزارها</button><button class="nav-btn" data-tab="settings">تنظیمات</button>
+<button class="nav-btn active" data-tab="dashboard">خانه</button><button class="nav-btn" data-tab="drive">کنترل حرکت</button><button class="nav-btn" data-tab="camera">دوربین</button><button class="nav-btn" data-tab="sensors">حسگرها</button><button class="nav-btn" data-tab="assistant">هوش مصنوعی</button><button class="nav-btn" data-tab="memory">حافظه</button><button class="nav-btn" data-tab="tools">ابزارها</button><button class="nav-btn" data-tab="settings">تنظیمات</button>
 </nav>
 <section id="dashboard" class="page active">
-<div class="section-head"><div><p class="kicker">OVERVIEW</p><h2>نمای کلی پیکو</h2></div><span class="live-tag">● زنده</span></div>
-<div class="cards two"><article class="panel"><h3>کنترل سریع</h3><p class="muted">برای حرکت، ابتدا اتصال ربات را برقرار کن.</p><div class="quick-controls"><button data-move="forward">▲</button><div><button data-move="left">◀</button><button class="danger" data-move="stop">■</button><button data-move="right">▶</button></div><button data-move="backward">▼</button></div></article>
-<article class="panel"><h3>وضعیت سامانه</h3><div class="state-row"><span>ارتباط ربات</span><b id="robotState">قطع</b></div><div class="state-row"><span>دوربین</span><b id="cameraState">تنظیم نشده</b></div><div class="state-row"><span>دستیار هوشمند</span><b class="warning">نیازمند سرور</b></div><div class="state-row"><span>حالت ایمنی</span><b class="good">توقف پیش‌فرض</b></div></article></div>
-<article class="panel notice"><b>نکته راه‌اندازی</b><p>این نسخه رابط برنامه و ارتباط WebSocket را فراهم می‌کند. برای حرکت واقعی، باید برنامه ESP32 با قالب پیام‌های همین اپ هماهنگ شود.</p></article>
+<div class="section-head"><div><p class="eyebrow">SYSTEM OVERVIEW</p><h2>نمای کلی سامانه</h2></div><span class="live-tag">● پایش زنده</span></div>
+<div class="cards two">
+<article class="panel"><div class="panel-head"><h3>کنترل سریع</h3><span class="tag">MANUAL</span></div><p class="muted">برای حرکت، ابتدا به ESP32 متصل شو.</p><div class="quick-pad"><button data-move="forward" aria-label="جلو">▲</button><div><button data-move="left" aria-label="چپ">◀</button><button class="stop" data-move="stop" aria-label="توقف">■</button><button data-move="right" aria-label="راست">▶</button></div><button data-move="backward" aria-label="عقب">▼</button></div><button class="danger wide" id="quickStop">توقف فوری</button></article>
+<article class="panel"><div class="panel-head"><h3>سلامت سامانه</h3><span class="tag">STATUS</span></div><div class="state-row"><span>ارتباط ESP32</span><b id="robotState" class="warning">قطع</b></div><div class="state-row"><span>دوربین</span><b id="cameraState">تنظیم نشده</b></div><div class="state-row"><span>دستیار هوشمند</span><b id="aiState">نیازمند سرور</b></div><div class="state-row"><span>حالت حرکت</span><b class="good">توقف پیش‌فرض</b></div></article>
+</div>
+<article class="panel notice"><b>وضعیت توسعه</b><p>رابط برنامه آماده اتصال است. حرکت واقعی فقط با Firmware سازگار روی ESP32 و سیم‌کشی ایمن کار می‌کند. تا پیش از نصب و آزمایش Firmware، فرمان‌ها به سخت‌افزار متصل نیستند.</p></article>
 </section>
-<section id="drive" class="page"><div class="section-head"><div><p class="kicker">MOTION CONTROL</p><h2>فرماندهی حرکت</h2></div><span class="live-tag">دستی</span></div>
-<div class="panel drive-panel"><p class="muted">دکمه را نگه دار؛ با رها کردن، فرمان توقف ارسال می‌شود.</p><div class="dpad"><button class="up" data-move="forward" aria-label="جلو">▲</button><button class="left" data-move="left" aria-label="چپ">◀</button><button class="stop danger" data-move="stop" aria-label="توقف">■</button><button class="right" data-move="right" aria-label="راست">▶</button><button class="down" data-move="backward" aria-label="عقب">▼</button></div><div class="state-row"><span>فرمان فعلی</span><b id="driveCommand">توقف</b></div><div class="button-row"><button id="hornBtn" class="secondary">بوق آزمایشی</button><button id="lightsBtn" class="secondary">چراغ‌ها: خاموش</button></div></div></section>
-<section id="camera" class="page"><div class="section-head"><div><p class="kicker">VISION</p><h2>مرکز تصویر</h2></div></div><div class="panel"><div class="video-frame"><img id="stream" alt="تصویر زنده دوربین پیکو" hidden><div id="cameraEmpty"><span>◉</span><b>تصویری دریافت نمی‌شود</b><small>آدرس استریم را در تنظیمات ثبت کن.</small></div></div><div class="button-row"><button id="reloadCamera" class="secondary">بارگذاری مجدد تصویر</button><button id="fullscreenBtn" class="secondary">تمام‌صفحه</button></div><p class="muted" id="cameraInfo">برای نمایش تصویر، نشانی استریم سازگار با مرورگر لازم است.</p></div></section>
-<section id="sensors" class="page"><div class="section-head"><div><p class="kicker">TELEMETRY</p><h2>داشبورد حسگرها</h2></div><button id="clearTelemetry" class="text-btn">پاک‌سازی</button></div><div class="cards two"><article class="panel sensor"><span>فاصله</span><b id="distanceValue">—</b><small>سانتی‌متر</small></article><article class="panel sensor"><span>باتری</span><b id="batteryValue">—</b><small>درصد</small></article><article class="panel sensor"><span>دما</span><b id="temperatureValue">—</b><small>درجه سانتی‌گراد</small></article><article class="panel sensor"><span>رطوبت</span><b id="humidityValue">—</b><small>درصد</small></article></div><article class="panel"><h3>گزارش داده‌های دریافتی</h3><pre id="telemetryLog">هنوز داده‌ای دریافت نشده است.</pre></article></section>
-<section id="assistant" class="page"><div class="section-head"><div><p class="kicker">AI COMPANION</p><h2>دستیار هوشمند</h2></div></div><div class="panel"><div class="ai-intro"><span class="ai-icon">✧</span><div><b>گفت‌وگو با پیکو</b><p class="muted">آماده اتصال به سرویس هوش مصنوعی</p></div></div><div id="chatMessages" class="chat"><div class="bubble bot">سلام! بخش گفت‌وگو در رابط آماده است. برای پاسخ واقعی باید یک سرور امن هوش مصنوعی به آن متصل شود.</div></div><form id="chatForm"><textarea id="prompt" rows="2" placeholder="پیامت را بنویس..." required></textarea><button class="primary" type="submit">ارسال پیام</button></form><p class="muted">کلید خصوصی سرویس هوش مصنوعی را داخل کد مرورگر قرار نده؛ اتصال باید از سرور امن انجام شود.</p></div></section>
-<section id="tools" class="page"><div class="section-head"><div><p class="kicker">ROBOT UTILITIES</p><h2>ابزارهای پیکو</h2></div></div><div class="cards two"><article class="panel tool-card"><span>⌁</span><h3>ثبت رویداد</h3><p class="muted">فرمان‌ها و رویدادهای این نشست را ببین.</p><button class="secondary" data-open-log>مشاهده گزارش</button></article><article class="panel tool-card"><span>⏱</span><h3>زمان‌سنج</h3><p class="muted" id="timerDisplay">۰۰:۰۰</p><div class="button-row"><button id="timerStart" class="secondary">شروع</button><button id="timerReset" class="secondary">بازنشانی</button></div></article><article class="panel tool-card"><span>⬇</span><h3>خروجی گزارش</h3><p class="muted">دریافت گزارش متنی رویدادهای نشست.</p><button id="exportLog" class="secondary">دانلود گزارش</button></article><article class="panel tool-card"><span>⌘</span><h3>میانبر ایمنی</h3><p class="muted">ارسال فرمان توقف به ربات متصل.</p><button id="emergencyStop" class="danger wide">توقف فوری</button></article></div><article class="panel" id="eventPanel"><h3>رویدادهای اخیر</h3><ol id="eventLog"><li>برنامه آماده است.</li></ol></article></section>
-<section id="settings" class="page"><div class="section-head"><div><p class="kicker">CONFIGURATION</p><h2>تنظیمات اتصال</h2></div></div><div class="panel"><label for="wsUrl">نشانی WebSocket ربات</label><input id="wsUrl" inputmode="url" placeholder="ws://192.168.4.1:81"><label for="camUrl">نشانی استریم دوربین</label><input id="camUrl" inputmode="url" placeholder="http://192.168.4.1/stream"><div class="button-row"><button id="connectBtn" class="primary">اتصال به ربات</button><button id="disconnectBtn" class="secondary">قطع اتصال</button></div><p id="connectionInfo" class="muted">هنوز متصل نشده‌ای.</p><hr><h3>تنظیمات برنامه</h3><label class="check"><input type="checkbox" id="soundToggle"> صدای بازخورد رابط</label><label class="check"><input type="checkbox" id="confirmToggle" checked> تأیید پیش از فرمان‌های غیرحرکتی</label><button id="installBtn" class="secondary wide" hidden>نصب برنامه روی گوشی</button><p class="muted">آدرس‌ها فقط روی همین دستگاه ذخیره می‌شوند.</p></div></section>
-</main><footer><b>PICO APP</b><span>نسخه ۲.۰ آزمایشی · ساخته‌شده برای توسعه ربات پیکو</span></footer>
+<section id="drive" class="page">
+<div class="section-head"><div><p class="eyebrow">MOTION CONTROL</p><h2>کنترل حرکت</h2></div><span class="tag">دستی</span></div>
+<div class="cards two">
+<article class="panel drive-panel"><h3>فرمان حرکتی</h3><p class="muted">دکمه جهت را نگه دار؛ با رهاکردن، توقف ارسال می‌شود.</p><div class="dpad"><button class="up" data-move="forward" aria-label="جلو">▲</button><button class="left" data-move="left" aria-label="چپ">◀</button><button class="stop danger" data-move="stop" aria-label="توقف">■</button><button class="right" data-move="right" aria-label="راست">▶</button><button class="down" data-move="backward" aria-label="عقب">▼</button></div><div class="state-row"><span>فرمان فعلی</span><b id="driveCommand">توقف</b></div><label for="speedRange">سرعت فرمان: <b id="speedLabel">۴۰٪</b></label><input id="speedRange" type="range" min="10" max="100" step="5" value="40"></article>
+<article class="panel"><h3>کنترل تجهیزات</h3><p class="muted">این فرمان‌ها به پشتیبانی Firmware نیاز دارند.</p><div class="action-tile"><div><b>بوق</b><small>درخواست یک بوق کوتاه</small></div><button id="hornBtn" class="secondary">فعال‌سازی</button></div><div class="action-tile"><div><b>چراغ‌ها</b><small id="lightState">خاموش</small></div><button id="lightsBtn" class="secondary">روشن‌کردن</button></div><div class="action-tile"><div><b>توقف فوری</b><small>ارسال فرمان توقف</small></div><button id="emergencyStop" class="danger">توقف</button></div></article>
+</div>
+</section>
+<section id="camera" class="page">
+<div class="section-head"><div><p class="eyebrow">VISION SYSTEM</p><h2>مرکز تصویر</h2></div><span class="tag">LIVE FEED</span></div>
+<article class="panel"><div class="video-frame"><img id="stream" alt="تصویر زنده دوربین پیکو" hidden><div id="cameraEmpty"><span>◉</span><b>سیگنال تصویری دریافت نمی‌شود</b><small>نشانی استریم را در تنظیمات وارد کن.</small></div></div><div class="button-row"><button id="reloadCamera" class="secondary">بارگذاری مجدد</button><button id="fullscreenBtn" class="secondary">تمام‌صفحه</button></div><p id="cameraInfo" class="muted">نمایش مستقیم به استریم سازگار با مرورگر، مانند MJPEG، نیاز دارد.</p></article>
+</section>
+<section id="sensors" class="page">
+<div class="section-head"><div><p class="eyebrow">TELEMETRY</p><h2>داده‌های حسگر</h2></div><button id="clearTelemetry" class="text-btn">پاک‌سازی نمایش</button></div>
+<div class="cards four"><article class="panel sensor"><span>فاصله</span><b id="distanceValue">—</b><small>سانتی‌متر</small></article><article class="panel sensor"><span>باتری</span><b id="batteryValue">—</b><small>درصد</small></article><article class="panel sensor"><span>دما</span><b id="temperatureValue">—</b><small>°C</small></article><article class="panel sensor"><span>رطوبت</span><b id="humidityValue">—</b><small>درصد</small></article></div>
+<article class="panel"><div class="panel-head"><h3>آخرین بسته دریافتی</h3><span class="tag">JSON</span></div><pre id="telemetryLog">هنوز داده‌ای دریافت نشده است.</pre></article>
+</section>
+<section id="assistant" class="page">
+<div class="section-head"><div><p class="eyebrow">HYBRID AI ENGINE</p><h2>دستیار هوشمند پیکو</h2></div><span class="tag">HYBRID</span></div>
+<article class="panel"><div class="ai-intro"><span class="ai-icon">✳</span><div><b>PICO AI</b><p class="muted">کنترل محلی، هوش مصنوعی آنلاین</p></div></div><div id="chatMessages" class="chat" aria-live="polite"><div class="bubble bot">سلام! من رابط دستیار پیکو هستم. برای پاسخ هوشمند، نشانی سرور امن را در تنظیمات وارد کن.</div></div><form id="chatForm"><textarea id="prompt" rows="2" placeholder="پیامت را بنویس..." required></textarea><div class="button-row"><button class="primary" type="submit">ارسال پیام</button><button id="voiceBtn" class="secondary" type="button">🎙 فرمان صوتی</button></div></form><p id="aiInfo" class="muted">بدون نشانی سرور، گفت‌وگوی واقعی آنلاین فعال نیست. کلید API را هرگز داخل HTML قرار نده.</p></article>
+</section>
+<section id="memory" class="page">
+<div class="section-head"><div><p class="eyebrow">LOCAL MEMORY</p><h2>حافظه و سوابق</h2></div><button id="clearMemory" class="text-btn">پاک‌سازی</button></div>
+<article class="panel"><div class="panel-head"><h3>رویدادهای ذخیره‌شده</h3><button id="exportLog" class="secondary">خروجی متنی</button></div><ol id="eventLog" class="event-log"><li>برنامه آماده است.</li></ol></article>
+<article class="panel"><h3>حریم خصوصی</h3><p class="muted">سوابق این نسخه روی همین دستگاه ذخیره می‌شوند. حذف داده‌های برنامه، سوابق محلی را نیز پاک می‌کند.</p></article>
+</section>
+<section id="tools" class="page">
+<div class="section-head"><div><p class="eyebrow">ROBOT UTILITIES</p><h2>ابزارها</h2></div></div>
+<div class="cards two"><article class="panel tool-card"><span>⏱</span><h3>زمان‌سنج</h3><p id="timerDisplay" class="timer-display">۰۰:۰۰</p><div class="button-row"><button id="timerStart" class="secondary">شروع</button><button id="timerReset" class="secondary">بازنشانی</button></div></article><article class="panel tool-card"><span>⇩</span><h3>گزارش نشست</h3><p class="muted">خروجی گرفتن از رویدادهای ثبت‌شده.</p><button id="exportLog2" class="secondary">دریافت گزارش</button></article><article class="panel tool-card"><span>⌘</span><h3>توقف اضطراری</h3><p class="muted">درخواست توقف از ربات متصل.</p><button id="emergencyStop2" class="danger wide">توقف فوری</button></article><article class="panel tool-card"><span>↻</span><h3>اتصال مجدد</h3><p class="muted">تلاش مجدد برای اتصال به ESP32.</p><button id="reconnectBtn" class="secondary wide">اتصال مجدد</button></article></div>
+</section>
+<section id="settings" class="page">
+<div class="section-head"><div><p class="eyebrow">CONFIGURATION</p><h2>تنظیمات سامانه</h2></div></div>
+<article class="panel"><h3>ارتباط با ربات</h3><label for="wsUrl">نشانی WebSocket ربات</label><input id="wsUrl" inputmode="url" autocomplete="url" placeholder="ws://192.168.4.1:81"><div class="button-row"><button id="connectBtn" class="primary">اتصال به ربات</button><button id="disconnectBtn" class="secondary">قطع اتصال</button></div><p id="connectionInfo" class="muted">هنوز متصل نشده‌ای.</p><hr>
+<h3>دوربین</h3><label for="camUrl">نشانی استریم دوربین</label><input id="camUrl" inputmode="url" placeholder="http://192.168.4.1/stream"><hr>
+<h3>سرور هوش مصنوعی</h3><label for="aiUrl">نشانی API امن دستیار</label><input id="aiUrl" inputmode="url" placeholder="https://your-server.example/api/chat"><p class="muted">سرور باید درخواست POST با JSON شامل message را بپذیرد و پاسخ JSON با فیلد reply برگرداند. کلید سرویس فقط روی سرور نگهداری شود.</p><button id="saveSettings" class="primary wide">ذخیره تنظیمات</button><hr>
+<h3>رفتار برنامه</h3><label class="check"><input type="checkbox" id="soundToggle"> صدای بازخورد رابط</label><label class="check"><input type="checkbox" id="confirmToggle" checked> تأیید پیش از فرمان‌های تجهیزات</label><button id="installBtn" class="secondary wide" hidden>نصب برنامه وب روی گوشی</button><p class="muted">تنظیمات اتصال روی همین دستگاه ذخیره می‌شوند.</p></article>
+</section>
+</main>
+<footer><b>PICO ONE</b><span>نسخه ۳.۰ · رابط فرماندهی ربات هوشمند</span><span id="buildState">LOCAL CONTROL · HYBRID AI</span></footer>
 <script src="app.js"></script>
 </body></html>
